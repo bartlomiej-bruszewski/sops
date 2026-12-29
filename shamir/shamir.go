@@ -202,9 +202,6 @@ func Split(secret []byte, parts, threshold int) ([][]byte, error) {
 	if threshold < 2 {
 		return nil, fmt.Errorf("threshold must be at least 2")
 	}
-	if threshold > 255 {
-		return nil, fmt.Errorf("threshold cannot exceed 255")
-	}
 	if len(secret) == 0 {
 		return nil, fmt.Errorf("cannot split an empty secret")
 	}
