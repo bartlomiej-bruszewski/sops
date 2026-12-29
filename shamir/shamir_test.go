@@ -169,6 +169,15 @@ func TestField_Divide(t *testing.T) {
 	}
 }
 
+func TestField_DivideByZero(t *testing.T) {
+	defer func() {
+		if recover() == nil {
+			t.Fatalf("expect panic")
+		}
+	}()
+
+	div(1, 0)
+}
 func TestPolynomial_Random(t *testing.T) {
 	p, err := makePolynomial(42, 2)
 	if err != nil {
